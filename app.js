@@ -288,5 +288,5 @@ A['modelo-ok'] = el => { usarModelo(el.dataset.id); save(); closeModal(); render
 /* ---------- exporta pro resto do app ---------- */
 Object.assign(MP, { V, A, IN, CH, U, I, LOGO, esc, md, uid, dkey, addDays, DIAS, D3, save, render, go, route, top, pic, banner, slug, modal, closeModal, toast, blocos, idadeTxt, calcPerfil, modeloDoPerfil, usarModelo, nomesFilhos, novo });
 Object.defineProperty(MP, 'S', { get() { return S; }, set(v) { S = v; } });
-MP.start = () => { render(); if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('service-worker.js').catch(() => {}); };
+MP.start = () => { try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {} render(); if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('service-worker.js').catch(() => {}); };
 })(window.MP);
