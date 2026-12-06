@@ -1,7 +1,7 @@
 /* Mãe Presente — funciona sem internet depois da primeira abertura.
    Ao publicar uma versão nova, troque o número abaixo (v1 -> v2) pra todas receberem a atualização. */
-const VERSAO = 'mae-presente-v4';
-const BASE = ['./', 'index.html', 'instalar.html', 'manifest.webmanifest', 'app.css', 'app.js', 'telas.js', 'ferramentas.js', 'central.js', 'dados/central.js',
+const VERSAO = 'mae-presente-v5';
+const BASE = ['./', 'index.html', 'instalar.html', 'manifest.webmanifest', 'app.css', 'app.js', 'telas.js', 'ferramentas.js', 'central.js', 'dados/central.js', 'novos.css', 'piloto.js', 'financas.js', 'novos.js',
   'dados/base.js', 'dados/brincadeiras.js', 'dados/modulos-a.js', 'dados/receitas-a.js', 'dados/imagens.js', 'dados/modulos-b.js', 'dados/modulos-c.js', 'dados/modulos-extra.js',
   'fontes/inter.css', 'fontes/inter-latin-400-normal.woff2', 'fontes/inter-latin-600-normal.woff2', 'fontes/inter-latin-700-normal.woff2', 'fontes/inter-latin-800-normal.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-64.png'];
