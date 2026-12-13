@@ -5,7 +5,7 @@
 const { V, A, IN, U, I, esc, uid, dkey, save, render, go, modal, closeModal, toast } = MP;
 const $ = s => document.querySelector(s);
 const KEY = 'mp_financas_v1';
-const HASH = '74d8390afa63119d2775cec90bcc422918d74e6f584116ffcaa152125f6eb217'; // código atual: GRANA7352
+const HASH = '74d8390afa63119d2775cec90bcc422918d74e6f584116ffcaa152125f6eb217';
 const CONFIG = { linkComprar: 'https://pay.wiapy.com/Iqj7unDDco7', preco: 'R$24,90' }; // linkComprar = checkout pra quem ainda não comprou (deixe vazio enquanto não tiver)
 
 function novoF() { return { lib: false, setup: false, renda: [], meta: {}, metaPadrao: 0, mov: [], aulas: {}, contas: [], caixa: { v: 2, f: {} }, mesada: {} }; }

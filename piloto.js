@@ -5,7 +5,7 @@
 const { V, A, IN, U, I, esc, uid, dkey, addDays, D3, DIAS, save, render, go, modal, closeModal, toast } = MP;
 const $ = s => document.querySelector(s);
 const KEY = 'mp_piloto_v1';
-const HASH = '09694923c847eff743c9ece9e499c6e48fed3cb2220d0fb756351aeabebd3e36'; // código atual: PILOTO4816
+const HASH = '09694923c847eff743c9ece9e499c6e48fed3cb2220d0fb756351aeabebd3e36';
 const CONFIG = { linkComprar: 'https://pay.wiapy.com/Cn9RCiJTKJO', preco: 'R$27,90' }; // linkComprar = checkout pra quem ainda não comprou (deixe vazio enquanto não tiver)
 
 /* ---------- estado próprio do módulo ---------- */

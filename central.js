@@ -1,5 +1,5 @@
 /* Mãe Presente — Central da Casa: 10 assistentes em conversa guiada, liberados por código de ativação.
-   O conteúdo fica criptografado em dados/central.js e só abre com o código certo (CASA4827 = completa, CASA1953 = essencial). */
+   O conteúdo fica criptografado em dados/central.js e só abre com o código certo. */
 (function (MP) {
 'use strict';
 const { V, A, U, I, esc, md, uid, save, render, go, top, modal, closeModal, toast } = MP;
