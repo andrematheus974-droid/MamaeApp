@@ -6,7 +6,7 @@ const { V, A, U, I, esc, dkey, addDays, D3, render, go, modal, closeModal, toast
 const $ = s => document.querySelector(s);
 const KEY = 'mp_independente_v1';
 const HASH = '7b1e46615ea48750bda0f38464aec4d5debc8ab915f2950c5dd56ecfc132068d'; // código atual: FILHO6258
-const CONFIG = { linkComprar: '', preco: 'R$9,90' }; // linkComprar = checkout pra quem ainda não comprou
+const CONFIG = { linkComprar: 'https://pay.wiapy.com/-OWPu59wBP9', preco: 'R$9,90' }; // linkComprar = checkout pra quem ainda não comprou
 const IMG = n => 'imagens/indep/' + n;
 
 /* ---------- estado ---------- */
