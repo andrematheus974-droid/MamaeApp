@@ -6,7 +6,8 @@ const { V, A, U, I, esc, md, uid, save, render, go, top, modal, closeModal, toas
 const $ = s => document.querySelector(s);
 const C = MP.CENTRAL, KEY = 'mp_central_v1';
 const CONFIG = {
-  linkComprar: ''   // link do checkout da Central (pra quem ainda não tem). Vazio = o botão "Quero desbloquear" não aparece.
+  linkComprar: 'https://pay.wiapy.com/MfseyCNCX2P',  // link do checkout da Central (pra quem ainda não tem)
+  preco: 'R$19,90'
 };
 const ST = { tier: null, ag: null, carregando: false, erros: 0, bloqueioAte: 0 };
 const norm = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -48,15 +49,17 @@ V.central = r => {
   const status = ST.carregando ? `<div class="card peach cz-st"><b>Abrindo a sua Central…</b></div>`
     : ST.tier === 'full' ? `<div class="card sage cz-st"><b>✨ Central da Casa ativada</b><p>Os ${n} assistentes estão liberados. É só tocar em um e contar o que está acontecendo.</p></div>`
     : ST.tier === 'ess' ? `<div class="card sage cz-st"><b>✨ Central Essencial ativada</b><p>${ess} assistentes liberados. Os outros ${n - ess} fazem parte da Central completa.</p><button class="lk" data-a="cz-cod">Tenho outro código</button></div>`
-    : `<div class="card coral cz-st"><b>🔒 Ative a sua Central da Casa</b><p>Digite o código de ativação que chegou no seu e-mail pra liberar os assistentes.</p><button class="btn white" data-a="cz-cod">Digitar meu código</button></div>`;
+    : `<div class="in-buy cz"><span class="in-lockpill">🔒 Essa área está bloqueada</span><h2>Garanta agora: ${n} assistentes pros apertos do dia.</h2><p>Visita chegando, filho doente, geladeira vazia: você conta o que aconteceu e recebe o passo a passo na hora.</p><button class="nx-btn buy" data-a="cz-comprar">QUERO DESBLOQUEAR POR ${CONFIG.preco}</button><small class="in-safe">Pagamento único · liberado na hora · garantia de 30 dias</small></div>`;
   const card = a => { const ok = liberado(a); return `<button class="cz-card ${ok ? '' : 'off'}" data-a="cz-abre" data-id="${a.id}">
     <span class="cz-ph" data-imgbox><em>${a.e}</em>${MP.pic('central/' + a.img)}${ok ? '<i class="cz-on">online</i>' : `<i class="cz-lock">${LOCK}</i>`}</span>
     <span class="cz-tx"><b>${esc(a.n)}</b><small>${esc(a.sub)}</small></span></button>`; };
   return `${top('Central da Casa', n + ' assistentes pra resolver os apertos do dia com você.', 'hoje')}
   ${status}
   <div class="cz-grid">${C.ag.map(card).join('')}</div>
-  <p class="mini c">Cada assistente faz uma pergunta, você escolhe a sua situação e recebe o passo a passo na hora.</p>`;
+  <p class="mini c">Cada assistente faz uma pergunta, você escolhe a sua situação e recebe o passo a passo na hora.</p>
+  ${!ST.tier && !ST.carregando ? `<button class="nx-btn buy" data-a="cz-comprar">QUERO DESBLOQUEAR POR ${CONFIG.preco}</button><div class="nx-code in-code"><b>Já comprou? Coloque seu código aqui</b><button class="nx-btn g" data-a="cz-cod">Digitar meu código</button><small>O código chegou no seu e-mail logo depois da compra.</small></div>` : ''}`;
 };
+A['cz-comprar'] = () => { if (CONFIG.linkComprar) location.href = CONFIG.linkComprar; else toast('O link de compra entra aqui em breve.'); };
 const LOCK = '<svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>';
 
 A['cz-abre'] = el => {
@@ -77,7 +80,7 @@ function codModal(a) {
     <p class="cz-err" id="cz-err" role="alert"></p>
     <button class="btn pri" data-a="cz-ok" id="cz-btn">Ativar</button>
     <details class="cz-help"><summary>Onde encontro o meu código?</summary><p>No e-mail da sua compra tem um PDF chamado <b>Código de ativação</b>. O código está no meio dele, em letras grandes. Não achou? Procure também na caixa de spam ou promoções.</p></details>
-    ${CONFIG.linkComprar ? `<a class="btn sec" href="${esc(CONFIG.linkComprar)}" target="_blank" rel="noopener">Ainda não tenho, quero desbloquear</a>` : ''}
+    <button class="nx-btn buy" data-a="cz-comprar">Ainda não tenho: quero desbloquear por ${CONFIG.preco}</button>
     <button class="btn ghost" data-a="fechar" data-f="1">Agora não</button>`);
   U.czAlvo = a ? a.id : null;
   setTimeout(() => { const i = $('#cz-in'); if (i) { i.focus(); i.addEventListener('keydown', e => { if (e.key === 'Enter') A['cz-ok'](); }); } }, 250);

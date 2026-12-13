@@ -6,7 +6,7 @@ const { V, A, IN, U, I, esc, uid, dkey, save, render, go, modal, closeModal, toa
 const $ = s => document.querySelector(s);
 const KEY = 'mp_financas_v1';
 const HASH = '74d8390afa63119d2775cec90bcc422918d74e6f584116ffcaa152125f6eb217'; // código atual: GRANA7352
-const CONFIG = { linkComprar: '', preco: 'R$24,90' }; // linkComprar = checkout pra quem ainda não comprou (deixe vazio enquanto não tiver)
+const CONFIG = { linkComprar: 'https://pay.wiapy.com/Iqj7unDDco7', preco: 'R$24,90' }; // linkComprar = checkout pra quem ainda não comprou (deixe vazio enquanto não tiver)
 
 function novoF() { return { lib: false, setup: false, renda: [], meta: {}, metaPadrao: 0, mov: [], aulas: {}, contas: [], caixa: { v: 2, f: {} }, mesada: {} }; }
 let F = (() => { try { const r = JSON.parse(localStorage.getItem(KEY)); if (r) return Object.assign(novoF(), r); } catch (e) {} return novoF(); })();
@@ -70,12 +70,14 @@ const num = v => { const n = parseFloat(String(v).replace(/\./g, '').replace(','
 
 function vTrava() {
   return `<div class="nx">${topo('Finanças da Mãe', 'Extra do seu app', 'hoje')}
-  <div class="nx-lock fin"><div class="em">💰</div><h2>Chega de o dinheiro acabar antes do mês.</h2>
+  <div class="in-buy fin"><span class="in-lockpill">🔒 Essa área está bloqueada</span><div class="in-em">💰</div>
+  <h2>Garanta agora e o dinheiro para de acabar antes do mês.</h2>
   <p>Anote o que entra e o que sai em 2 toques e veja na hora onde o dinheiro está vazando.</p>
-  <ul><li>Painel do mês: entrou, saiu e economizou</li><li>Meta de guardar: bateu ou não</li><li>Alerta de vazamento</li><li>7 aulas curtas pra organizar e economizar</li><li>Caixinha 30 dias, calendário de contas e mesada dos filhos</li></ul>
-  <div class="nx-code"><b>🔑 Digite o seu código de ativação</b><input id="fn-cod" placeholder="Ex.: GRANA0000" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" enterkeyhint="go"><span class="er" id="fn-er"></span><button class="nx-btn g" data-a="fn-ativar">Liberar o Finanças</button></div>
-  <p style="font-size:13px;opacity:.85">Já comprou? O código chegou no seu e-mail logo depois da compra.</p></div>
-  <div class="nx-card"><h3>Ainda não tem o Finanças?</h3><p>Libere agora e veja pra onde vai cada real.</p><button class="nx-btn g" data-a="fn-comprar">Quero liberar por ${CONFIG.preco}</button></div></div>`;
+  <button class="nx-btn buy" data-a="fn-comprar">QUERO DESBLOQUEAR POR ${CONFIG.preco}</button>
+  <small class="in-safe">Pagamento único · liberado na hora · garantia de 30 dias</small></div>
+  <div class="nx-card"><h3>O que você libera</h3><ul class="in-list"><li>📊 Painel do mês: entrou, saiu e economizou</li><li>🎯 Meta de guardar: bateu ou não</li><li>🚨 Alerta de vazamento</li><li>🎓 7 aulas curtas pra organizar e economizar</li><li>🐷 Caixinha, calendário de contas e mesada dos filhos</li></ul>
+  <button class="nx-btn buy" data-a="fn-comprar">QUERO DESBLOQUEAR POR ${CONFIG.preco}</button></div>
+  <div class="nx-code in-code"><b>Já comprou? Coloque seu código aqui</b><input id="fn-cod" placeholder="Ex.: GRANA0000" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" enterkeyhint="go"><span class="er" id="fn-er"></span><button class="nx-btn g" data-a="fn-ativar">Liberar com meu código</button><small>O código chegou no seu e-mail logo depois da compra.</small></div></div>`;
 }
 
 function vSetup() {

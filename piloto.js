@@ -6,7 +6,7 @@ const { V, A, IN, U, I, esc, uid, dkey, addDays, D3, DIAS, save, render, go, mod
 const $ = s => document.querySelector(s);
 const KEY = 'mp_piloto_v1';
 const HASH = '09694923c847eff743c9ece9e499c6e48fed3cb2220d0fb756351aeabebd3e36'; // código atual: PILOTO4816
-const CONFIG = { linkComprar: '', preco: 'R$27,90' }; // linkComprar = checkout pra quem ainda não comprou (deixe vazio enquanto não tiver)
+const CONFIG = { linkComprar: 'https://pay.wiapy.com/Cn9RCiJTKJO', preco: 'R$27,90' }; // linkComprar = checkout pra quem ainda não comprou (deixe vazio enquanto não tiver)
 
 /* ---------- estado próprio do módulo ---------- */
 function novoP() { return { lib: false, setup: false, corridos: [], pessoas: 4, feitos: {}, sos: {}, kid: {}, menuTroca: {} }; }
@@ -92,12 +92,14 @@ const fmtD = d => d.getDate() + ' ' + ['jan', 'fev', 'mar', 'abr', 'mai', 'jun',
 
 function vTrava() {
   return `<div class="nx">${topo('Casa no Piloto Automático', 'Extra do seu app', 'hoje')}
-  <div class="nx-lock"><div class="em">🏠</div><h2>A casa se arruma sozinha, todo dia.</h2>
+  <div class="in-buy pl"><span class="in-lockpill">🔒 Essa área está bloqueada</span><div class="in-em">🏠</div>
+  <h2>Garanta agora e a sua casa se arruma sozinha, todo dia.</h2>
   <p>Você aperta 1 botão e o app monta a sua semana inteira. Você só vai marcando ✓.</p>
-  <ul><li>1 cômodo por dia, sem faxinão</li><li>Tarefas encaixadas nos horários das crianças</li><li>Cardápio da semana e lista de compras</li><li>Modo Família: cada filho com a sua tarefa</li><li>Dia desandou? Refaça em 1 toque</li></ul>
-  <div class="nx-code"><b>🔑 Digite o seu código de ativação</b><input id="pl-cod" placeholder="Ex.: PILOTO0000" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" enterkeyhint="go"><span class="er" id="pl-er"></span><button class="nx-btn" data-a="pl-ativar">Liberar o Piloto</button></div>
-  <p style="font-size:13px;opacity:.85">Já comprou? O código chegou no seu e-mail logo depois da compra.</p></div>
-  <div class="nx-card"><h3>Ainda não tem o Piloto?</h3><p>Libere agora e a sua semana fica pronta em 30 segundos.</p><button class="nx-btn g" data-a="pl-comprar">Quero liberar por ${CONFIG.preco}</button></div></div>`;
+  <button class="nx-btn buy" data-a="pl-comprar">QUERO DESBLOQUEAR POR ${CONFIG.preco}</button>
+  <small class="in-safe">Pagamento único · liberado na hora · garantia de 30 dias</small></div>
+  <div class="nx-card"><h3>O que você libera</h3><ul class="in-list"><li>📅 1 cômodo por dia, sem faxinão</li><li>⏰ Tarefas encaixadas nos horários das crianças</li><li>🍲 Cardápio da semana e lista de compras</li><li>🧒 Modo Família: cada filho com a sua tarefa</li><li>🆘 Dia desandou? Refaça em 1 toque</li></ul>
+  <button class="nx-btn buy" data-a="pl-comprar">QUERO DESBLOQUEAR POR ${CONFIG.preco}</button></div>
+  <div class="nx-code in-code"><b>Já comprou? Coloque seu código aqui</b><input id="pl-cod" placeholder="Ex.: PILOTO0000" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" enterkeyhint="go"><span class="er" id="pl-er"></span><button class="nx-btn g" data-a="pl-ativar">Liberar com meu código</button><small>O código chegou no seu e-mail logo depois da compra.</small></div></div>`;
 }
 
 function vSetup() {
