@@ -83,19 +83,19 @@ A['rotina-ok'] = () => { U.rot.i++; rotinaTela(); };
 const minDe = m => m.licoes.reduce((a, l) => a + l.min, 0);
 const feitasDe = m => m.licoes.filter((l, i) => MP.S.licoes[m.id + '/' + i]).length;
 V.modulos = () => {
-  const t = U.mt, q = (U.mq || '').toLowerCase();
-  let l = MP.MODULOS.filter(m => (m.tipo || 'modulo') === t);
-  if (q) l = MP.MODULOS.filter(m => (m.n + ' ' + m.d + ' ' + (m.licoes || []).map(x => x.t).join(' ')).toLowerCase().includes(q));
+  const q = (U.mq || '').toLowerCase();
   const card = m => {
     if (m.tipo === 'presente') return `<a class="prow" href="#/${m.link}"><span class="pe">${m.e}</span><span><b>${esc(m.n)}</b><small>${esc(m.d)}</small></span>${I.chev}</a>`;
     const tem = !!m.licoes, f = tem ? feitasDe(m) : 0;
     return `<a class="mcard ${!tem && !m.link ? 'breve' : ''}" href="#/${m.link ? m.link : tem ? 'modulos/' + m.id : 'modulos'}"><span class="mimg"><img src="imagens/${m.img}" alt="" loading="lazy">${m.tag ? `<i class="mtag ${m.tipo === 'bonus' ? 'gold' : ''}">${esc(m.tag)}</i>` : ''}</span>
       <span class="mtx"><b>${esc(m.n)}</b><small>${tem ? `${m.licoes.length} lições · ${minDe(m)} min` : m.link ? 'Ferramenta' : 'Chega na próxima atualização'}</small>${tem ? `<span class="pbar"><i style="width:${Math.round(f / m.licoes.length * 100)}%"></i></span>` : ''}</span></a>`;
   };
-  return `${top('Módulos', 'Lições curtas, pra ver e fazer. De 5 a 10 minutos cada.')}
+  const sec = (t, nome, sub) => { const l = MP.MODULOS.filter(m => (m.tipo || 'modulo') === t); if (!l.length) return '';
+    return `<p class="sec-t msec">${nome}${sub ? `<small>${sub}</small>` : ''}</p><div class="${t === 'presente' ? 'plist' : 'mgrid'}">${l.map(card).join('')}</div>`; };
+  const busca = () => { const l = MP.MODULOS.filter(m => (m.n + ' ' + m.d + ' ' + (m.licoes || []).map(x => x.t).join(' ')).toLowerCase().includes(q)); return `<div class="mgrid">${l.map(card).join('') || '<p class="empty">Nada encontrado.</p>'}</div>`; };
+  return `${top('Módulos', 'Tudo o que você recebeu. Lições curtas, de 5 a 10 minutos cada.')}
   <label class="search">${I.search}<input data-i="mq" value="${esc(U.mq || '')}" placeholder="Buscar módulo ou lição"></label>
-  ${q ? '' : `<div class="seg">${[['modulo', 'Módulos'], ['bonus', 'Bônus'], ['presente', 'Presentes']].map(x => `<button class="${t === x[0] ? 'on' : ''}" data-a="mt" data-t="${x[0]}">${x[1]}</button>`).join('')}</div>`}
-  <div class="${t === 'presente' && !q ? '' : 'mgrid'}" id="mlist">${l.map(card).join('') || '<p class="empty">Nada encontrado.</p>'}</div>`;
+  <div id="mlist">${q ? busca() : sec('modulo', 'Seus módulos') + sec('bonus', 'Seus bônus', 'Presente pela sua compra') + sec('presente', 'Seus presentes', 'Ferramentas extras pra usar no dia a dia')}</div>`;
 };
 A.mt = el => { U.mt = el.dataset.t; render(); };
 IN.mq = el => { U.mq = el.value; render(); const i = document.querySelector('[data-i="mq"]'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); };

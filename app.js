@@ -53,6 +53,8 @@ const I = {
   bag: ic('<path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6.500a3 3 0 0 1 6 0V8"/>'),
   flag: ic('<path d="M5 21V4M5 5h11l-2 3.500 2 3.500H5"/>'),
   chat: ic('<path d="M4 5h16v11H9l-5 4V5Z"/>'),
+  spark: ic('<path d="M12 3.5c.6 3.9 2.6 5.9 6.5 6.5-3.9.6-5.9 2.6-6.5 6.5-.6-3.9-2.6-5.9-6.5-6.5 3.9-.6 5.9-2.6 6.5-6.5Z"/><path d="M18.5 15.5c.3 1.7 1 2.4 2.5 2.7-1.5.3-2.2 1-2.5 2.6-.3-1.6-1-2.3-2.6-2.6 1.6-.3 2.3-1 2.6-2.7Z"/>'),
+  gear: ic('<circle cx="12" cy="12" r="3"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.5-2-3.5-2.4 1a7.5 7.5 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.5 7.5 0 0 0 7 6.5l-2.4-1-2 3.5 2 1.5a7.6 7.6 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a7.5 7.5 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>'),
   phone: ic('<rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2"/>')
 };
 const LOGO = '<svg viewBox="0 0 24 24" class="logo-i" aria-hidden="true"><path d="M12 3.200 2.600 11a1 1 0 0 0 1.300 1.500l.900-.800V20a1 1 0 0 0 1 1h4.400v-5.200h3.600V21h4.400a1 1 0 0 0 1-1v-8.300l.900.800a1 1 0 0 0 1.300-1.500Z" fill="#F2785C"/></svg>';
@@ -111,12 +113,12 @@ document.addEventListener('error', e => {
 function top(t, sub, back, img) {
   return `<header class="top">${back ? `<a class="bk" href="#/${back}" aria-label="Voltar">${I.back}</a>` : ''}<div><h1 class="h1">${esc(t)}</h1>${sub ? `<p class="sub">${esc(sub)}</p>` : ''}</div></header>${img ? banner(img[0], img[1]) : ''}`;
 }
-const TABS = [['hoje', 'Hoje', I.home], ['meu-dia', 'Meu Dia', I.cal], ['criancas', 'Crianças', I.kids], ['modulos', 'Módulos', I.book], ['mais', 'Mais', I.dots]];
+const TABS = [['hoje', 'Hoje', I.home], ['meu-dia', 'Meu Dia', I.cal], ['criancas', 'Crianças', I.kids], ['modulos', 'Módulos', I.book], ['extras', 'Extras', I.spark]];
 function shell(view, cur) {
   const ini = esc((S.perfil.nome || 'M').trim().charAt(0).toUpperCase());
-  const link = t => `<a href="#/${t[0]}" class="${cur === t[0] ? 'on' : ''}">${t[2]}<span>${t[1]}</span></a>`;
-  return `<div class="app"><aside class="side"><div class="logo">${LOGO}<b>MÃE<br>PRESENTE</b></div><nav>${TABS.map(link).join('')}</nav><a class="side-me" href="#/mais/perfil"><span class="avatar">${ini}</span><span>${esc(S.perfil.nome)}</span></a></aside>
-  <main class="main"><header class="appbar"><a class="logo" href="#/hoje">${LOGO}<b>MÃE<br>PRESENTE</b></a><a class="me" href="#/mais/perfil" aria-label="Meu perfil"><span>${esc(S.perfil.nome)}</span><span class="avatar">${ini}</span></a></header>${view}</main><nav class="tab">${TABS.map(link).join('')}</nav></div>`;
+  const link = t => `<a href="#/${t[0]}" class="${cur === t[0] ? 'on' : ''}${t[0] === 'extras' && MP.extrasDot && MP.extrasDot() ? ' dot' : ''}">${t[2]}<span>${t[1]}</span></a>`;
+  return `<div class="app"><aside class="side"><div class="logo">${LOGO}<b>MÃE<br>PRESENTE</b></div><nav>${TABS.map(link).join('')}</nav><a class="side-me" href="#/mais" data-a="me-menu"><span class="avatar">${ini}</span><span>${esc(S.perfil.nome)}</span></a></aside>
+  <main class="main"><header class="appbar"><a class="logo" href="#/hoje">${LOGO}<b>MÃE<br>PRESENTE</b></a><a class="me" href="#/mais" data-a="me-menu" aria-label="Menu"><span>${esc(S.perfil.nome)}</span><span class="avatar">${ini}</span></a></header>${view}</main><nav class="tab">${TABS.map(link).join('')}</nav></div>`;
 }
 
 const V = {}, A = {}, IN = {}, CH = {};
@@ -193,7 +195,7 @@ A['ob-fim'] = () => {
   S.perfil = { nome: o.nome.trim(), filhos: o.filhos.map(f => ({ id: uid(), nome: f.nome.trim(), idade: +f.idade })), carga: o.carga, horario: +o.horario };
   S.perfil.tipo = calcPerfil(S.perfil);
   if (!S.tarefas.length) usarModelo(modeloDoPerfil(S.perfil));
-  S.onboard = true; save(); location.hash = '#/hoje'; render(); window.scrollTo(0, 0);
+  S.onboard = true; save(); location.hash = '#/modulos'; render(); window.scrollTo(0, 0);
 };
 
 /* ---------- HOJE ---------- */
